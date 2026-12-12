@@ -74,7 +74,7 @@ let agentReplaySessionId: string | null = null;
 let agentFetchController: AbortController | null = null;
 const MAX_AGENT_STEPS = 20;
 const EVALUATION_KEY = 'browseragent_inference_evaluations';
-type InferenceStep = { step: number; action: unknown; modelMs: number; replayMs: number; verified: boolean; result: string };
+type InferenceStep = { step: number; action: unknown; domMs: number; modelMs: number; replayMs: number; verified: boolean; result: string };
 type InferenceEvaluation = {
   id: string; instruction: string; model: string; startedAt: string; endedAt?: string;
   durationMs?: number; status: 'running' | 'model_finished' | 'stopped' | 'failed';
@@ -90,7 +90,11 @@ function saveInferenceEvaluation(record: InferenceEvaluation): void {
 }
 
 function showInferenceReview(record: InferenceEvaluation): void {
-  const bubble = appendAiMessage('assistant', `Evaluación: ${record.steps.length} paso(s), ${((record.durationMs ?? 0) / 1000).toFixed(1)} s. Comprueba el estado final en la página.`);
+  const phaseTotals = record.steps.reduce((total, step) => ({
+    dom: total.dom + step.domMs, model: total.model + step.modelMs, replay: total.replay + step.replayMs
+  }), { dom: 0, model: 0, replay: 0 });
+  const timings = `DOM ${formatDuration(phaseTotals.dom)}, modelo/red ${formatDuration(phaseTotals.model)}, ejecución ${formatDuration(phaseTotals.replay)}, total ${formatDuration(record.durationMs ?? 0)}`;
+  const bubble = appendAiMessage('assistant', `Evaluación: ${record.steps.length} paso(s). ${timings}. Comprueba el estado final en la página.`);
   if (!bubble) return;
   for (const [label, success] of [['Cumplió objetivo', true], ['No cumplió', false]] as const) {
     const button = document.createElement('button');
@@ -100,11 +104,13 @@ function showInferenceReview(record: InferenceEvaluation): void {
     button.addEventListener('click', () => {
       record.humanSuccess = success;
       saveInferenceEvaluation(record);
-      bubble.firstElementChild!.textContent = `Evaluación guardada: ${success ? 'éxito' : 'fallo'}; ${record.steps.length} paso(s), ${((record.durationMs ?? 0) / 1000).toFixed(1)} s.`;
+      bubble.firstElementChild!.textContent = `Evaluación guardada: ${success ? 'éxito' : 'fallo'}; ${record.steps.length} paso(s). ${timings}.`;
     });
     bubble.appendChild(button);
   }
 }
+
+function formatDuration(ms: number): string { return `${(ms / 1000).toFixed(1)} s`; }
 
 function isSingleClickRequest(instruction: string): boolean {
   const text = instruction.trim().replace(/[.!?]+$/, '');
@@ -239,6 +245,7 @@ welcomeMessage?.appendChild(exportEvaluationsBtn);
 
 async function checkLocalAgent(): Promise<void> {
   refreshAgentBtn.disabled = true;
+  const healthStarted = performance.now();
   setTextIfChanged(welcomeMessage?.firstElementChild as HTMLElement | null, 'Comprobando conexión con el modelo local…');
   try {
     const response = await fetch(`${agentUrl()}/health`, {
@@ -261,7 +268,7 @@ async function checkLocalAgent(): Promise<void> {
     if (usingGemini && !health.gemini) throw new Error('Falta GEMINI_API_KEY en model/.env.local. Reinicia el servidor tras configurarla.');
     if (!usingGemini && !health.ok) throw new Error('No hay un adaptador entrenado disponible.');
     setTextIfChanged(welcomeMessage?.firstElementChild as HTMLElement | null,
-      `${usingGemini ? 'Gemini 3.5 Flash-Lite listo.' : `Modelo local listo (${health.model}).`} ${health.whisper ? 'Whisper de Groq listo.' : 'No se encontró GROQ_API_KEY en extension/.env.local.'}`);
+      `${usingGemini ? 'Gemini 3.5 Flash-Lite listo.' : `Modelo local listo (${health.model}).`} Conexión ${formatDuration(performance.now() - healthStarted)}. ${health.whisper ? 'Whisper de Groq listo.' : 'No se encontró GROQ_API_KEY en extension/.env.local.'}`);
   } catch (error) {
     geminiReady = false;
     const detail = error instanceof Error ? error.message : String(error);
@@ -302,6 +309,12 @@ aiComposer?.addEventListener('submit', (event) => {
   aiPrompt.value = '';
   aiPrompt.dispatchEvent(new Event('input', { bubbles: true }));
   void generateNextAction(instruction);
+});
+
+aiPrompt?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+  event.preventDefault();
+  if (aiPrompt.value.trim() && !agentRunning) aiComposer?.requestSubmit();
 });
 
 aiRunBtn?.addEventListener('click', () => {
@@ -351,15 +364,17 @@ function showThinkingMessage(label: string): { update: (next: string) => void; r
   const content = bubble?.firstElementChild as HTMLElement | null;
   let currentLabel = label;
   let dots = 1;
+  let phaseStarted = performance.now();
   const timer = window.setInterval(() => {
     dots = dots % 3 + 1;
-    setTextIfChanged(content, `${currentLabel}${'.'.repeat(dots)}`);
+    setTextIfChanged(content, `${currentLabel}${'.'.repeat(dots)} ${formatDuration(performance.now() - phaseStarted)}`);
   }, 550);
   return {
     update(next: string) {
       currentLabel = next;
       dots = 1;
-      setTextIfChanged(content, `${next}.`);
+      phaseStarted = performance.now();
+      setTextIfChanged(content, `${next}. ${formatDuration(0)}`);
       if (bubble && aiConversation) {
         aiConversation.appendChild(bubble);
         aiConversation.scrollTop = aiConversation.scrollHeight;
@@ -371,6 +386,9 @@ function showThinkingMessage(label: string): { update: (next: string) => void; r
 
 async function generateNextAction(instruction: string): Promise<void> {
   const selectedModel = aiModelSelect?.value ?? 'browseragent-local';
+  const requestStarted = performance.now();
+  let domMs = 0;
+  let modelMs = 0;
   if (aiSendBtn) aiSendBtn.disabled = true;
   setTextIfChanged(aiFeedback, '');
   const thinking = showThinkingMessage('Leyendo el DOM y generando una acción');
@@ -380,14 +398,19 @@ async function generateNextAction(instruction: string): Promise<void> {
       throw new Error('Gemini no está disponible en el servidor local. Refresca la conexión tras reiniciarlo.');
     }
     const tab = await getActiveTab();
+    const domStarted = performance.now();
     const status = await sendToTab(tab.id, { type: 'get-status' });
+    domMs = performance.now() - domStarted;
     if (!status.ok || !status.snapshot) throw new Error(status.error ?? 'No se pudo leer el DOM de la pestaña.');
+    thinking.update('DOM leído; esperando respuesta del modelo');
+    const modelStarted = performance.now();
     const response = await fetch(`${agentUrl()}/generate`, {
       method: 'POST',
       headers: agentHeaders(),
       body: JSON.stringify({ instruction, snapshot: status.snapshot, model: selectedModel })
     });
     const result = await response.json() as { action?: Record<string, unknown>; raw?: string; finished?: boolean; error?: string };
+    modelMs = performance.now() - modelStarted;
     if (response.ok && result.finished) {
       appendAiMessage('assistant', 'El modelo respondió que la tarea terminó sin ejecutar ninguna acción. Revisa la instrucción o vuelve a intentarlo; no se verificó ningún resultado.');
       setTextIfChanged(aiFeedback, 'No se ejecutó ninguna acción.');
@@ -427,6 +450,7 @@ async function generateNextAction(instruction: string): Promise<void> {
     setTextIfChanged(aiFeedback, 'No se preparó ninguna acción.');
   } finally {
     thinking.remove();
+    appendAiMessage('assistant', `Tiempos de preparación: DOM ${formatDuration(domMs)}, modelo/red ${formatDuration(modelMs)}, total ${formatDuration(performance.now() - requestStarted)}.`);
     if (aiSendBtn) aiSendBtn.disabled = !(aiPrompt?.value.trim());
   }
 }
@@ -503,7 +527,9 @@ async function runAgentTask(
       const currentTab = await chrome.tabs.get(tab.id);
       if (getHttpOrigin(currentTab.url) !== origin) throw new Error('La pestaña cambió de dominio; se detuvo la tarea.');
       thinking.update(`Paso ${stepNumber}: leyendo el DOM`);
+      const domStarted = performance.now();
       const status = await sendToTab(tab.id, { type: 'get-status' });
+      const domMs = Math.round(performance.now() - domStarted);
       assertSuccessfulResponse(status);
       if (!status.snapshot || typeof status.snapshot !== 'object') throw new Error('No se pudo leer el DOM actual.');
       const snapshot = status.snapshot as { page?: { url?: string }; elements?: unknown[] };
@@ -594,7 +620,7 @@ async function runAgentTask(
       assertSuccessfulResponse(started);
       agentReplaySessionId = trajectory.session_id;
       const outcome = await waitForAgentReplay(trajectory.session_id);
-      evaluation.steps.push({ step: stepNumber, action: result.action, modelMs: Math.round(modelMs),
+      evaluation.steps.push({ step: stepNumber, action: result.action, domMs, modelMs: Math.round(modelMs),
         replayMs: Math.round(performance.now() - replayStarted), verified: outcome.verifiedSteps > 0,
         result: outcome.lastResult ?? outcome.error ?? outcome.status });
       if (outcome.status !== 'completed') throw new Error(outcome.error ?? `El paso ${stepNumber} no se completó.`);
@@ -605,9 +631,7 @@ async function runAgentTask(
       history.push(`${String(result.action.type)} ${String(result.action.label ?? result.action.target ?? '')}: ${outcome.lastResult ?? 'ejecutado'}`);
       if (isNavigationClick(result.action)) completedNavigation.add(actionKey(result.action));
       await syncReplayUi();
-      if (stepNumber > 1) {
-        appendAiMessage('assistant', `Paso ${stepNumber}: ${String(result.action.type)} · ${String(result.action.label ?? result.action.target ?? 'objetivo')}. ${outcome.lastResult ?? ''}`, result.action);
-      }
+      appendAiMessage('assistant', `Paso ${stepNumber}: ${String(result.action.type)} · ${String(result.action.label ?? result.action.target ?? 'objetivo')}. ${outcome.lastResult ?? ''} Tiempos: DOM ${formatDuration(domMs)}, modelo/red ${stepNumber === 1 && prepared ? 'acción preparada' : formatDuration(modelMs)}, ejecución ${formatDuration(evaluation.steps.at(-1)!.replayMs)}.`, result.action);
       if (stepNumber === 1 && isSingleClickRequest(instruction) && result.action.type === 'click') {
         evaluation.status = 'model_finished';
         appendAiMessage('assistant', `Clic ejecutado en ${String(result.action.label ?? result.action.target ?? 'el elemento')}.`);

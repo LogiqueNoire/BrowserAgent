@@ -927,7 +927,8 @@ footer {
 }
 
 .ai-action-details { margin-top: 8px; font-size: 12px; }
-.ai-action-details summary { cursor: pointer; color: #b91c1c; font-weight: 500; user-select: none; }
+.ai-action-details summary { cursor: pointer; color: #22d3ee; font-weight: 500; user-select: none; }
+:root[data-theme="light"] .ai-action-details summary { color: #2563eb; }
 .ai-action-details pre { margin: 6px 0 0; padding: 8px; border-radius: 6px; background: rgba(15, 23, 42, 0.08); overflow-x: auto; font-size: 11px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
 
 .ai-execute-action {

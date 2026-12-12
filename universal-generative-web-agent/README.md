@@ -99,6 +99,8 @@ Los valores de campos identificados como sensibles y los correos detectados en t
 
 **Inferencia en Colab.** Abre `model/colab/Inferencia_BrowserAgent_SFT_Colab.ipynb` en un runtime con GPU y sube `model/colab/BrowserAgent_SFT_Inference_input.zip`. Si el adaptador no sigue en `/content/LLM_training`, sube también `BrowserAgent_SFT_adapter.zip`. Ejecuta las celdas en orden: el notebook carga el adaptador, inicia la API con una clave de acceso y muestra una URL HTTPS temporal. Recarga la extensión compilada, pulsa **Configurar Colab** en **IA** e introduce la URL y la clave. Para volver al modelo local, deja la URL vacía en ese diálogo. Mantén Colab activo durante la prueba; el enlace cambia cuando reinicias la sesión.
 
+**Prueba de inferencia completa en T4.** Usa `model/colab/Inferencia_BrowserAgent_SFT_T4_GPU_Colab.ipynb` y sube `model/colab/BrowserAgent_SFT_T4_GPU_input.zip` a `/content`. Esta variante carga en 4 bits todas las capas y la cabeza de salida en GPU, exige al menos 10 GiB libres y ejecuta una generación local de prueba antes de abrir el túnel. Conserva el notebook anterior como alternativa. Si la prueba local falla, revisa el registro de la API antes de conectar la extensión.
+
 Whisper usa `whisper-large-v3-turbo` de Groq. El micrófono agrega la transcripción al cuadro para revisarla antes de enviarla al modelo. El botón **Claro/Oscuro** guarda la preferencia en el navegador.
 
 ### Probar en Chrome

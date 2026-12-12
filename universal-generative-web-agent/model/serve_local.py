@@ -7,6 +7,7 @@ import os
 import re
 import sys
 import threading
+import time
 import traceback
 import unicodedata
 from email.parser import BytesParser
@@ -77,18 +78,22 @@ def load_model() -> tuple[object, object]:
             raise RuntimeError("No hay adaptador entrenado en model/runs/*/final_adapter.")
         name = adapter_base_model(adapter)
         TOKENIZER = AutoTokenizer.from_pretrained(adapter, use_fast=True)
-        model_config = AutoConfig.from_pretrained(name)
-        layer_count = model_config.num_hidden_layers
-        gpu_layers = min(int(os.environ.get("AGENT_GPU_LAYERS", "18")), layer_count)
-        if gpu_layers < 1:
-            raise ValueError("AGENT_GPU_LAYERS debe ser al menos 1.")
-        # Un mapa explícito permite que Transformers deje las capas de CPU en
-        # fp16. Con `auto`, se cuantizan primero y sus estados quedan en meta
-        # cuando Accelerate intenta traerlas a GPU durante la inferencia.
-        device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0,
-                      "model.norm": 0, "lm_head": "cpu"}
-        device_map.update({f"model.layers.{index}": 0 if index < gpu_layers else "cpu"
-                           for index in range(layer_count)})
+        full_gpu = os.environ.get("AGENT_DEVICE_MODE") == "full_gpu"
+        if full_gpu:
+            if not torch.cuda.is_available():
+                raise RuntimeError("AGENT_DEVICE_MODE=full_gpu requiere CUDA.")
+            device_map = {"": 0}
+        else:
+            model_config = AutoConfig.from_pretrained(name)
+            layer_count = model_config.num_hidden_layers
+            gpu_layers = min(int(os.environ.get("AGENT_GPU_LAYERS", "18")), layer_count)
+            if gpu_layers < 1:
+                raise ValueError("AGENT_GPU_LAYERS debe ser al menos 1.")
+            # La distribución mixta conserva la configuración local anterior.
+            device_map = {"model.embed_tokens": 0, "model.rotary_emb": 0,
+                          "model.norm": 0, "lm_head": "cpu"}
+            device_map.update({f"model.layers.{index}": 0 if index < gpu_layers else "cpu"
+                               for index in range(layer_count)})
         bnb = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_compute_dtype=torch.float16,
@@ -96,7 +101,7 @@ def load_model() -> tuple[object, object]:
             # La cuantización anidada deja `quant_state.offset` en meta al
             # distribuir capas a RAM; Accelerate lo lee al instalar hooks.
             bnb_4bit_use_double_quant=False,
-            llm_int8_enable_fp32_cpu_offload=True,
+            llm_int8_enable_fp32_cpu_offload=not full_gpu,
         )
         base = AutoModelForCausalLM.from_pretrained(
             name,
@@ -109,6 +114,11 @@ def load_model() -> tuple[object, object]:
         # PeftModel.from_pretrained quita los hooks de CPU offload y trata de
         # copiar estados de cuantización que aún residen en `meta`.
         base.load_adapter(str(adapter))
+        if full_gpu:
+            misplaced = [(name, str(parameter.device)) for name, parameter in base.named_parameters()
+                         if parameter.device.type != "cuda"]
+            if misplaced:
+                raise RuntimeError(f"La carga total en GPU dejó parámetros fuera de CUDA: {misplaced[:5]}")
         # Las capas del modelo asignadas a CPU se ejecutan temporalmente en
         # CUDA mediante hooks. Sus matrices LoRA deben estar en ese mismo
         # dispositivo; el adaptador completo ocupa solo unos 20 MB.
@@ -486,6 +496,9 @@ if __name__ == "__main__":
     if adapter is None:
         raise SystemExit("No hay adaptador entrenado en model/runs/*/final_adapter.")
     print(f"Cargando BrowserAgent y adaptador {adapter}...", flush=True)
+    load_started = time.perf_counter()
     load_model()
+    if torch.cuda.is_available():
+        print(f"Carga: {time.perf_counter() - load_started:.1f} s; VRAM reservada: {torch.cuda.memory_reserved() / 2**30:.2f} GiB", flush=True)
     print(f"BrowserAgent listo en http://{host}:{port}; adaptador: {adapter}", flush=True)
     ThreadingHTTPServer((host, port), Handler).serve_forever()

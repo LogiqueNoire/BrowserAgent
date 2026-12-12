@@ -30,6 +30,7 @@ def compact_elements(elements: Any, hint: str = "", limit: int = 8) -> list[dict
     if not isinstance(elements, list):
         return []
     terms = _terms(hint)
+    mesa = re.search(r"\bmesa\s*(\d+)\b", hint, re.IGNORECASE)
     ranked: list[tuple[float, int, dict[str, Any]]] = []
     for index, raw in enumerate(elements):
         if not isinstance(raw, dict):
@@ -48,6 +49,16 @@ def compact_elements(elements: Any, hint: str = "", limit: int = 8) -> list[dict
             }
         searchable = " ".join(str(compact.get(key, "")) for key in ("label", "accessibleName", "ariaLabel", "placeholder", "name"))
         score = float(len(terms & _terms(searchable)))
+        attrs = compact.get("stableAttributes") or {}
+        test_id = str(attrs.get("data-testid", ""))
+        if mesa and test_id.startswith("tomar-pedido-mesa-"):
+            if test_id != f"tomar-pedido-mesa-{mesa.group(1)}":
+                continue
+            compact["label"] = f"Tomar Pedido (Mesa {mesa.group(1)})"
+        if mesa and test_id.endswith(f"mesa-{mesa.group(1)}"):
+            score += 8.0
+        if test_id.startswith("producto-") and len(terms & _terms(searchable)) >= 2:
+            score += 2.0
         score += 0.25 if compact.get("visible", True) else 0.0
         score += 0.1 if compact.get("enabled", True) else 0.0
         ranked.append((score, -index, compact))

@@ -27,7 +27,8 @@ export const INTERACTIVE_SELECTOR = [
   '[role="option"]',
   '[tabindex]:not([tabindex="-1"])',
   '[aria-label]',
-  '[aria-labelledby]'
+  '[aria-labelledby]',
+  '[data-testid^="producto-"]'
 ].join(', ');
 
 export const RELEVANT_MUTATION_ATTRIBUTES = [

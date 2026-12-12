@@ -60,7 +60,7 @@ export function serializeDom(root: Document | Element = document): DomSnapshot {
       }
       return true;
     })
-    .slice(0, 60)
+    .slice(0, 100)
     .map(normalizeElement);
 
   return {
