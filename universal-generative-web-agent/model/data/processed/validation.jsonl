@@ -1,0 +1,7 @@
+{
+  "messages": [
+    {"role": "system", "content": "Eres un agente de automatización web basado en DOM. Genera una única acción JSON válida."},
+    {"role": "user", "content": "Instrucción: Guardar el cliente.\nDOM: {\"element_3\": {\"type\": \"button\", \"text\": \"Guardar\"}}\nHistorial: [{\"action\":\"fill\",\"target_id\":\"element_1\",\"value\":\"Juan Pérez\"}]"},
+    {"role": "assistant", "content": "{\"action\":\"click\",\"target_id\":\"element_3\"}"}
+  ]
+}

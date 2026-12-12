@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Universal DOM Agent Recorder",
+  "version": "1.0.0",
+  "description": "Observes user interactions and stores DOM trajectories for later model training datasets.",
+  "permissions": ["storage", "tabs", "scripting", "sidePanel"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1:8765/*"],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/index.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Universal DOM Agent Recorder"
+  },
+  "side_panel": {
+    "default_path": "popup/index.html"
+  }
+}

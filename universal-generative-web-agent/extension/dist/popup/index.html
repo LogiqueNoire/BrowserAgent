@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal DOM Agent Recorder</title>
+    <script type="module" crossorigin src="/popup/index.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="/popup/popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">UA</div>
+        <div>
+          <p class="eyebrow">WEB AUTOMATION</p>
+          <h1>Agent Recorder</h1>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Claro</span></button>
+      </header>
+
+      <div class="message" id="message" role="status" aria-live="polite" hidden>
+        <span class="message-text" id="message-text"></span>
+        <button class="message-dismiss" id="dismiss-message-btn" type="button" aria-label="Cerrar mensaje" title="Cerrar mensaje">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="tab-list" role="tablist" aria-label="Funciones">
+        <button id="tab-record" class="tab-button" role="tab" aria-selected="true" aria-controls="panel-record" tabindex="0">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Grabar</span>
+        </button>
+        <button id="tab-replay" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-replay" tabindex="-1">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg><span>Reproducir</span>
+          <span class="tab-count" id="trajectory-count">0</span>
+        </button>
+        <button id="tab-ai" class="tab-button" role="tab" aria-selected="false" aria-controls="panel-ai" tabindex="-1">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg><span>IA</span>
+        </button>
+      </div>
+
+      <section id="panel-record" class="tab-panel" role="tabpanel" aria-labelledby="tab-record" tabindex="0">
+        <section class="record-card" aria-labelledby="record-heading">
+          <div class="status-row">
+            <div class="status-pill" id="status-pill">Lista</div>
+            <span class="status-caption">Estado de grabación</span>
+          </div>
+
+          <div class="record-heading">
+            <h2 id="record-heading">Grabar una tarea</h2>
+            <p>Registra tus acciones en la pestaña activa.</p>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <span class="label">Acciones</span>
+              <span class="value" id="action-count">0</span>
+            </div>
+            <div class="metric">
+              <span class="label">Duración</span>
+              <span class="value" id="recording-time">00:00</span>
+            </div>
+          </div>
+
+          <div class="record-actions">
+            <button id="start-btn" class="primary"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Iniciar grabación</button>
+            <button id="stop-btn" class="secondary"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Detener grabación</button>
+          </div>
+          <div class="session-actions">
+            <button id="export-btn" class="quiet"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>Exportar JSON</button>
+            <button id="clear-btn" class="quiet clear"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18m-2 0-1 14H6L5 6m3 0V4h8v2m-6 4v6m4-6v6"/></svg>Limpiar sesión</button>
+          </div>
+        </section>
+        <footer>Las grabaciones se guardan localmente en este navegador.</footer>
+      </section>
+
+      <section id="panel-replay" class="tab-panel replay" role="tabpanel" aria-labelledby="tab-replay" tabindex="0" hidden>
+        <div class="replay-content">
+          <div id="replay-authorization" class="replay-heading">
+            <h2>Antes de reproducir</h2>
+            <div class="safety-note">
+              La reproducción actúa en la pestaña actual y puede modificar datos de la página.
+            </div>
+            <button id="authorize-domain" class="primary authorize-button" type="button">Autorizo reproducir en esta pestaña y origen</button>
+          </div>
+          <div id="replay-options" hidden>
+          <div class="replay-heading replay-options-heading">
+            <div class="trajectory-title-row">
+              <h2>Trayectorias</h2>
+              <div class="import-row">
+                <input id="trajectory-file" class="file-input" type="file" accept="application/json,.json" multiple />
+                <label class="file-label" for="trajectory-file">Importar</label>
+              </div>
+            </div>
+            <p>Selecciona una grabación para reproducirla.</p>
+          </div>
+          <label for="trajectory-list">Tus trayectorias</label>
+          <select id="trajectory-list">
+            <option value="" disabled selected>No hay trayectorias guardadas</option>
+          </select>
+          <div class="trajectory-delete-actions">
+            <button id="delete-trajectory-btn" class="quiet clear" disabled>Borrar seleccionada</button>
+            <button id="delete-all-trajectories-btn" class="danger" disabled>Borrar todas</button>
+          </div>
+
+          <div class="replay-actions">
+            <button id="play-btn" class="primary" aria-label="Reproducir" title="Reproducir">
+              <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+            </button>
+            <button id="pause-btn" class="quiet" aria-label="Pausar reproducción" title="Pausar">
+              <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </button>
+            <button id="stop-replay-btn" class="quiet clear" aria-label="Detener reproducción" title="Detener">
+              <svg class="lucide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+              </svg>
+            </button>
+          </div>
+          <div class="progress-label" id="replay-progress-label">Lista para reproducir</div>
+          <progress id="replay-progress" value="0" max="1" aria-label="Progreso de reproducción"></progress>
+          <div class="replay-current" id="replay-current"></div>
+          <div class="replay-result" id="replay-result"></div>
+          <div class="replay-log" id="replay-log" role="log" aria-live="polite"></div>
+          <label id="candidate-label" for="candidate-list">Elige el elemento correcto</label>
+          <select id="candidate-list"></select>
+          <button id="choose-candidate-btn" class="secondary">Continuar con este elemento</button>
+          <button id="retry-btn" class="quiet">Reintentar paso fallido</button>
+          <button id="approve-sensitive-btn" class="danger">Autorizar esta acción una vez</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-ai" class="tab-panel ai-panel" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" hidden>
+        <div class="ai-empty-state">
+          <div class="ai-mark" aria-hidden="true">AI</div>
+          <p>Dicta una instrucción con el micrófono. Whisper la convertirá en texto para que puedas revisarla.</p>
+        </div>
+        <div class="ai-conversation" id="ai-conversation" role="log" aria-label="Conversación con BrowserAgent" aria-live="polite"></div>
+        <form class="ai-composer" id="ai-composer">
+          <div class="ai-compose-row">
+            <label class="sr-only" for="ai-prompt">Escribe tu pregunta</label>
+            <textarea id="ai-prompt" rows="1" placeholder="Escribe tu pregunta..." autocomplete="off"></textarea>
+            <label class="sr-only" for="ai-model">Modelo de IA</label>
+            <select class="ai-model-select" id="ai-model">
+              <option value="browseragent-local">BrowserAgent local entrenado</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+            </select>
+            <button class="ai-icon-button" id="ai-mic-btn" type="button" aria-label="Grabar voz" title="Grabar voz">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" />
+                <path d="M19 11a7 7 0 0 1-14 0M12 18v4m-4 0h8" />
+              </svg>
+            </button>
+            <button class="ai-icon-button ai-send-button" id="ai-send-btn" type="submit" aria-label="Enviar pregunta" title="Enviar pregunta" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+          </div>
+          <button class="mic-settings-help" id="mic-settings-btn" type="button" hidden>Conceder permiso de micrófono</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permiso de micrófono · BrowserAgent</title>
+    <style>
+      :root { color-scheme: dark; font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif; color: #e5eaf5; background: #0b1120; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+      main { width: min(560px, calc(100% - 40px)); padding: 28px; border: 1px solid #263650; border-radius: 16px; background: #111a2b; box-sizing: border-box; }
+      h1 { margin-top: 0; font-size: 22px; }
+      p { color: #b6c2d6; }
+      button { min-height: 42px; padding: 9px 16px; border: 1px solid #818cf8; border-radius: 9px; color: white; background: #4f46e5; font: inherit; cursor: pointer; }
+      button:disabled { opacity: .65; cursor: wait; }
+      #open-settings { margin-left: 8px; color: #dbe3f2; background: #172338; border-color: #354461; }
+      #status { min-height: 24px; margin-bottom: 0; }
+      #status[data-kind="success"] { color: #86efac; }
+      #status[data-kind="error"] { color: #fca5a5; }
+    </style>
+    <script type="module" src="./microphone-permission.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Permitir el micrófono</h1>
+      <p>Chrome no puede mostrar el aviso de permiso dentro del panel lateral. Pulsa el botón para solicitar acceso para BrowserAgent aquí.</p>
+      <button id="grant-microphone" type="button">Permitir micrófono</button>
+      <button id="open-settings" type="button" hidden>Abrir permiso en Chrome</button>
+      <p id="status" role="status" aria-live="polite">El navegador te preguntará si permites el acceso.</p>
+    </main>
+  </body>
+</html>

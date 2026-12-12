@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Application</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 24px; color: #172033; }
+      button, input, select { padding: 9px 12px; font: inherit; }
+      button { cursor: pointer; }
+      .toolbar { display: flex; gap: 10px; margin-bottom: 20px; }
+      .panel { border: 1px solid #cbd5e1; border-radius: 10px; max-width: 520px; padding: 18px; }
+      .field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .field input, .field select { box-sizing: border-box; width: 100%; }
+      table { border-collapse: collapse; margin-top: 20px; min-width: 520px; }
+      th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; }
+      th { background: #f1f5f9; }
+      [hidden] { display: none !important; }
+      #status { margin-top: 12px; color: #166534; }
+    </style>
+  </head>
+  <body>
+    <h1>Demo Application</h1>
+    <div class="toolbar">
+      <button id="new-client" type="button" aria-label="Nuevo cliente">Nuevo cliente</button>
+    </div>
+
+    <section id="client-form" class="panel" aria-label="Formulario de cliente" hidden>
+      <h2>Nuevo cliente</h2>
+      <div class="field">
+        <label for="client-name">Nombre</label>
+        <input id="client-name" name="name" type="text" placeholder="Ingrese nombre" aria-label="Nombre del cliente" required />
+      </div>
+      <div class="field">
+        <label for="client-email">Correo electrónico</label>
+        <input id="client-email" name="email" type="email" placeholder="correo@ejemplo.test" aria-label="Correo electrónico" required />
+      </div>
+      <div class="field">
+        <label for="client-country">País</label>
+        <select id="client-country" name="country" aria-label="País">
+          <option value="mx">México</option>
+          <option value="ar">Argentina</option>
+          <option value="es">España</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="client-category">Categoría</label>
+        <select id="client-category" name="category" aria-label="Categoría">
+          <option value="prospecto">Prospecto</option>
+          <option value="cliente">Cliente</option>
+          <option value="proveedor">Proveedor</option>
+        </select>
+      </div>
+      <button id="save-client" type="button" aria-label="Guardar cliente">Guardar cliente</button>
+      <button id="legacy-submit" type="button" aria-label="Enviar">Enviar</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <h2>Clientes</h2>
+    <table aria-label="Clientes guardados">
+      <thead>
+        <tr><th>Nombre</th><th>Correo electrónico</th><th>Categoría</th><th>País</th></tr>
+      </thead>
+      <tbody id="client-rows"></tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById('client-form');
+      const rows = document.getElementById('client-rows');
+      const status = document.getElementById('status');
+
+      document.getElementById('new-client').addEventListener('click', () => {
+        form.hidden = false;
+        status.textContent = '';
+      });
+
+      document.getElementById('save-client').addEventListener('click', () => {
+        saveClient();
+      });
+
+      document.getElementById('legacy-submit').addEventListener('click', () => {
+        saveClient();
+      });
+
+      function saveClient() {
+        const name = document.getElementById('client-name');
+        const email = document.getElementById('client-email');
+        const category = document.getElementById('client-category');
+        const country = document.getElementById('client-country');
+        if (!name.value.trim()) {
+          status.textContent = 'Completa el nombre.';
+          return;
+        }
+
+        const row = rows.insertRow();
+        row.insertCell().textContent = name.value.trim();
+        row.insertCell().textContent = email.value.trim();
+        row.insertCell().textContent = category.options[category.selectedIndex].text;
+        row.insertCell().textContent = country.options[country.selectedIndex].text;
+        form.hidden = true;
+        status.textContent = 'Cliente guardado correctamente.';
+      }
+    </script>
+  </body>
+</html>

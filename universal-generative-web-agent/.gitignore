@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+outputs/
+model/runs/
+model/adapters/
+model/hf_cache/
+!model/adapters/.gitkeep
+*.safetensors

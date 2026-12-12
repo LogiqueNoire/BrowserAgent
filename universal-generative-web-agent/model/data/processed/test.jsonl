@@ -1,0 +1,7 @@
+{
+  "messages": [
+    {"role": "system", "content": "Eres un agente de automatización web basado en DOM. Genera una única acción JSON válida."},
+    {"role": "user", "content": "Instrucción: Navegar a la página de lista de clientes.\nDOM: {}\nHistorial: []"},
+    {"role": "assistant", "content": "{\"action\":\"navigate\",\"url\":\"https://miapp.example.com/clientes\"}"}
+  ]
+}

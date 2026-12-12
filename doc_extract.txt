@@ -1,0 +1,254 @@
+000 [Normal] UNIVERSIDAD PRIVADA ANTENOR ORREGO
+001 [Normal] Escuela de Ingeniería de Sistemas e Inteligencia Artificial
+002 [Normal] ISIA-119 · Modelos Generativos de IA
+005 [Heading 1] PROYECTO INTEGRADOR
+006 [Normal] Implementación de un Modelo Generativo en Contexto Empresarial
+007 [Normal] Documento de Alcance, Entregables y Criterios de Evaluación
+008 [Normal] Fecha de sustentación:  08 de diciembre de 2026
+009 [Normal] CARDENAS IGLESIAS HUGO AUGUSTO
+010 [Normal] MAURICCI BECERRA LEANDRO
+011 [Normal] MEZA CORDOVA ARYEL ORLANDO
+012 [Normal] VELASQUEZ MIRANDA MICHAEL JHORDAN
+014 [Normal] Dirigido a estudiantes del 9.º ciclo · Periodo académico 2026-20
+015 [Normal] Trujillo · 2026
+018 [Heading 2] Contenido
+019 [Normal] Presentación general
+020 [Normal] Objetivo de aprendizaje
+021 [Normal] Alineación con los resultados de aprendizaje
+022 [Normal] Equipos y fecha de sustentación
+023 [Normal] Definición y Diseño del Proyecto
+024 [Normal] Definición del Caso Empresarial y Dataset
+025 [Normal] Selección de la familia de modelo generativo
+026 [Normal] Selección del modelo alineado base
+027 [Normal] Estrategia de Implementación
+028 [Normal] Entregables y Sustentación
+029 [Normal] Demostración en vivo
+030 [Normal] Presentación con diapositivas (15 minutos por equipo)
+031 [Normal] Evaluación de Impacto y Cumplimiento de Estándares Éticos en IA
+032 [Normal] Ronda de preguntas del panel
+033 [Normal] Informe técnico final (formato IEEE)
+034 [Normal] Estructura del Informe Técnico (IEEE)
+035 [Normal] Rúbrica de Evaluación (instrumento oficial)
+036 [Normal] Criterio y niveles de desempeño
+037 [Normal] Cómo se relaciona con los entregables
+038 [Normal] Recomendaciones y Herramientas
+039 [Normal] Herramientas sugeridas
+040 [Normal] Recomendaciones para destacar
+044 [Heading 2] 1. Presentación general
+045 [Normal] El Proyecto Integrador constituye la evaluación culminante del curso Modelos Generativos de IA (ISIA-119). Su propósito es que cada equipo diseñe, implemente y sustente una solución basada en un modelo generativo aplicado a un problema real de un contexto empresarial. No se trata de reproducir un tutorial, sino de demostrar criterio profesional: identificar una necesidad de negocio, seleccionar la familia de modelo adecuada, implementar una solución funcional y evaluarla de manera crítica, incluyendo sus implicancias éticas.
+046 [Normal] El proyecto se sustenta ante un panel evaluador mediante una demostración en vivo, una presentación con diapositivas y una ronda de preguntas, y se acompaña de un informe técnico final en formato IEEE.
+047 [Heading 3] 1.1 Objetivo de aprendizaje
+048 [Normal] Al concluir el proyecto, el estudiante será capaz de:
+049 [Normal] Justificar la elección de una familia de modelos generativos en función de un requerimiento empresarial concreto.
+050 [Normal] Implementar y poner en funcionamiento un modelo generativo, ya sea mediante entrenamiento, ajuste fino (fine-tuning), modelo alineado o integración de modelos preentrenados vía API o frameworks.
+051 [Normal] Evaluar el desempeño de la solución con métricas y evidencia objetiva.
+052 [Normal] Analizar de forma crítica el impacto, las limitaciones y la responsabilidad asociados al despliegue del modelo (implicancias éticas)
+053 [Normal] Comunicar resultados técnicos de manera profesional, en formato escrito (IEEE) y oral (sustentación).
+054 [Heading 3] 1.2 Alineación con los resultados de aprendizaje
+055 [Normal] El proyecto integra y evidencia los siguientes resultados de aprendizaje del curso:
+058 [Heading 2] 2. Equipos y fecha de sustentación
+059 [Heading 3] Fecha de sustentación: martes 08 de diciembre de 2026
+060 [Normal] La sustentación se realiza ante el panel evaluador en la fecha indicada. Cada equipo dispone de 15 minutos (demostración + diapositivas), seguidos de la ronda de preguntas. La conformación de los equipos es la siguiente (establecida desde el inicio del curso)
+061 [Normal] Todos los integrantes deben dominar el proyecto en su totalidad; el panel puede dirigir sus preguntas a cualquier miembro del equipo.
+062 [Heading 2] 3. Definición y Diseño del Proyecto
+063 [Heading 3] 3.1 Definición del Caso Empresarial y Dataset
+064 [Normal] Caso empresarial: Automatización inteligente de procesos administrativos mediante un agente generativo de interacción web
+065 [Normal] Descripción del caso y problema de negocio
+066 [Normal] Para el desarrollo del proyecto se plantea el caso de una empresa comercial mediana que utiliza diferentes sistemas web para gestionar sus operaciones administrativas y comerciales, como plataformas ERP, CRM y sistemas internos de registro de información.
+067 [Normal] En este tipo de organizaciones, una parte importante de las actividades diarias consiste en realizar operaciones repetitivas dentro de interfaces web. Entre ellas se encuentran el registro y actualización de clientes, el llenado de formularios, la consulta de información, la navegación entre módulos y la gestión de registros en tablas. Estas tareas suelen requerir que los trabajadores interactúen manualmente con múltiples elementos de las interfaces, lo que consume tiempo operativo y puede generar errores humanos durante el ingreso o modificación de información.
+068 [Normal] El problema empresarial identificado es la dependencia de la interacción manual para ejecutar tareas repetitivas en diferentes aplicaciones web. Además, la automatización tradicional suele requerir scripts específicos para cada sistema, por lo que resulta poco flexible cuando cambian las interfaces o cuando se necesita trabajar con una aplicación diferente.
+069 [Normal] Solución propuesta y usuarios beneficiarios
+070 [Normal] Como solución se propone desarrollar un agente generativo de automatización web capaz de interpretar instrucciones expresadas en lenguaje natural y convertirlas en acciones estructuradas que puedan ejecutarse sobre una aplicación web.
+071 [Normal] Por ejemplo, un trabajador podría solicitar: «Registra un nuevo cliente con los datos proporcionados» o «Busca el registro de un cliente y actualiza su número de teléfono». A partir de la instrucción, el agente analizará la estructura del Document Object Model (DOM) de la página, identificará los elementos interactivos relevantes y generará una secuencia de acciones estructuradas, como hacer clic, completar campos, seleccionar opciones o navegar entre secciones.
+072 [Normal] La ejecución estará a cargo de una extensión de navegador, que validará las acciones generadas y comprobará los resultados de cada operación. De esta manera, el agente seguirá un proceso iterativo de observación, interpretación, ejecución y verificación.
+073 [Normal] La solución estará orientada principalmente a trabajadores administrativos, asistentes comerciales y personal operativo que utiliza frecuentemente sistemas empresariales web. Su propósito es reducir el tiempo dedicado a tareas repetitivas, disminuir errores de interacción y facilitar el uso de distintas aplicaciones sin depender de scripts diseñados individualmente para cada una.
+074 [Normal] El sistema también incorporará mecanismos de seguridad: las acciones sensibles, como emitir documentos, confirmar operaciones financieras o eliminar registros, requerirán autorización humana antes de ejecutarse.
+075 [Normal] Valor empresarial esperado
+076 [Normal] Definición y características del dataset
+077 [Normal] Para especializar el modelo generativo en el caso planteado, se utilizará un dataset orientado a la automatización de interacciones con interfaces web mediante información del DOM.
+078 [Normal] El dataset estará compuesto por ejemplos de instrucciones en lenguaje natural, observaciones de la estructura DOM de una página web, historial de interacciones y acciones esperadas del agente. Cada ejemplo representará una decisión que el modelo debe aprender a tomar a partir del contexto de la tarea y de los elementos disponibles en la interfaz.
+079 [Normal] La estructura de los ejemplos seguirá el siguiente esquema:
+080 [Normal] Instruction: instrucción que representa la tarea solicitada por el usuario.
+081 [Normal] Observation: representación estructurada de los elementos relevantes del DOM, incluyendo botones, campos de texto, etiquetas, enlaces, listas desplegables y otros componentes interactivos.
+082 [Normal] History: historial de acciones ejecutadas y resultados obtenidos durante la tarea.
+083 [Normal] Expected Action: acción estructurada que el modelo debe generar, incluyendo el tipo de operación, el elemento objetivo y los argumentos necesarios.
+084 [Normal] Expected Result: resultado esperado después de ejecutar la acción, que permitirá verificar si la interacción fue correcta.
+085 [Normal] Las acciones que se contemplarán inicialmente incluyen click, fill, select, scroll, navigate, wait, press_key, extract, ask_user y finish.
+086 [Normal] El dataset incluirá diferentes escenarios de interacción web, tales como:
+087 [Normal] Se priorizará la diversidad de estructuras DOM y escenarios de interacción para evitar que el modelo aprenda únicamente patrones asociados a una página web específica. Asimismo, se incorporarán ejemplos de situaciones en las que el agente deba abstenerse de actuar o solicitar información adicional, por ejemplo, cuando un elemento no exista, la información sea ambigua o una operación requiera autorización humana.
+088 [Normal] Especialización del modelo generativo
+089 [Normal] Una vez definido el problema empresarial y establecidas las características del dataset, se utilizará un modelo generativo de lenguaje como base para desarrollar el agente. Se plantea emplear un modelo base y especializarlo mediante la técnica QLoRA, utilizando un adaptador independiente orientado a la automatización web.
+090 [Heading 3] 3.2 Selección de la familia de modelo generativo
+091 [Normal] Se selecciona la familia de modelos generativos autorregresivos (LLM), debido a que el problema empresarial requiere interpretar instrucciones expresadas en lenguaje natural y transformarlas en acciones estructuradas para interactuar con aplicaciones web. Esta familia resulta la más adecuada porque el agente debe comprender lo que solicita el usuario, analizar la información obtenida del DOM de una página web y generar acciones en formato JSON, como hacer clic en un botón, completar un formulario o seleccionar una opción.
+092 [Normal] La elección se sustenta en los siguientes criterios:
+093 [Normal] 1. Naturaleza del dato y de la salida
+094 [Normal] La entrada del modelo estará compuesta por instrucciones en lenguaje natural, observaciones estructuradas del DOM e historial de interacciones. La salida será texto estructurado en formato JSON, que representará las acciones que debe ejecutar el agente. Los modelos autorregresivos permiten procesar y generar este tipo de contenido de manera nativa.
+095 [Normal] 2. Disponibilidad y estructura del dataset
+096 [Normal] El dataset estará organizado mediante ejemplos de instrucción, observación, historial y acción esperada. Esta estructura es compatible con el entrenamiento supervisado de modelos autorregresivos, ya que permite enseñar al modelo a generar la acción correspondiente a partir del contexto proporcionado.
+097 [Normal] 3. Requisitos operativos del caso
+098 [Normal] Se requiere un modelo que pueda ejecutarse mediante una infraestructura accesible y que permita realizar inferencias durante la interacción con aplicaciones web. Se plantea utilizar un modelo de 7 mil millones de parámetros especializado mediante QLoRA, reduciendo los requerimientos de memoria y facilitando su implementación en los recursos computacionales disponibles. La latencia será evaluada durante las pruebas del agente.
+099 [Normal] 4. Madurez y ecosistema disponible
+100 [Normal] Los modelos autorregresivos cuentan con un ecosistema consolidado de herramientas para entrenamiento y despliegue. Se utilizarán tecnologías como Hugging Face Transformers, PEFT y bitsandbytes, que permiten implementar técnicas de ajuste fino eficiente como QLoRA.
+102 [Normal] En conclusión, los modelos autorregresivos son la familia más apropiada para este proyecto porque permiten transformar instrucciones en lenguaje natural en acciones estructuradas, lo que responde directamente a la necesidad de automatizar tareas repetitivas en sistemas web.
+103 [Heading 3] 3.3 Selección del modelo alineado base
+104 [Normal] Para implementar el agente generativo se evaluarán dos modelos de pesos abiertos pertenecientes a la familia de modelos autorregresivos (LLM). Ambos cuentan con versiones ajustadas para seguir instrucciones (Instruct) y pueden especializarse mediante técnicas PEFT, como QLoRA.
+105 [Normal] Justificación del modelo candidato 1: Qwen2.5-Coder-7B-Instruct
+106 [Normal] Este modelo se considera un candidato adecuado debido a su especialización en programación, comprensión de código y razonamiento sobre instrucciones técnicas. Estas capacidades son relevantes para el proyecto, ya que el agente debe interpretar representaciones del DOM y generar acciones estructuradas para interactuar con páginas web. Su versión Instruct permite partir de un modelo preparado para seguir instrucciones y luego especializarlo mediante QLoRA.
+107 [Normal] Justificación del modelo candidato 2: BrowserAgent-SFT
+108 [Normal] Constituye una alternativa de propósito general orientada al seguimiento de instrucciones y generación de texto. Puede interpretar las solicitudes del usuario, comprender el contexto de una tarea y producir respuestas estructuradas. Su mayor ventaja es su capacidad de comprensión del lenguaje, aunque no posee el mismo enfoque especializado en código que el otro candidato.
+109 [Normal] Modelo seleccionado
+110 [Normal] Se propone el BrowserAgent-SFT como modelo base porque el proyecto requiere combinar comprensión de instrucciones con interpretación de estructuras técnicas y generación de acciones en formato JSON. Además, su tamaño permite plantear su especialización mediante cuantización de 4 bits y QLoRA, buscando reducir los requerimientos de memoria durante el entrenamiento y facilitar su ejecución en infraestructura como Google Colab con GPU T4.
+112 [Normal] Reglas de evaluación de la matriz:
+113 [Normal] Los criterios de Licencia y Cumplimiento regulatorio (dimensión A) son eliminatorios: un candidato sin licencia comercial válida o incompatible con la Ley N.º 29733 queda descartado antes de la comparación.
+114 [Normal] Los demás criterios son ponderados y admiten trade-offs justificados. Resultado esperado:
+115 [Normal] Tras aplicar la matriz a los candidatos, el equipo debe declarar explícitamente el modelo alineado base seleccionado y documentar la decisión, incluyendo:
+116 [Normal] Nombre del repositorio oficial y revision/commit exacto (ejemplo: Qwen/Qwen3-1.7B @ main o SHA correspondiente).
+117 [Normal] Cuadro comparativo de los candidatos sobre la matriz A–E.
+118 [Normal] Justificación final de la elección en términos de fit con el caso de negocio y viabilidad operativa.
+119 [Normal] Nota sobre la convención de nombrado:
+120 [Normal] El sufijo del nombre del modelo (-Instruct, -Chat, -it o sin sufijo) no determina por sí solo si el modelo es aligned. Cada publicador aplica su propia convención: Meta y Microsoft usan -Instruct; Google usa -it; Mistral incluye Instruct en el nombre; Qwen3 eliminó el sufijo y marca el preentrenado puro con -Base. El equipo debe verificar en la model card oficial si el modelo candidato ya pasó por SFT + alineación antes de incluirlo en la matriz.
+121 [Heading 2] 4. Estrategia de Implementación
+123 [Normal] La estrategia elegida es el ajuste fino con PEFT, específicamente QLoRA de 4 bits, para especializar Qwen/Qwen2.5-7B-Instruct en la generación de acciones de automatización web a partir de trayectorias DOM. El modelo base se carga cuantizado y se entrena un adaptador LoRA; no se reentrenan todos sus pesos.
+124 [Normal] Dataset y preparación. Los datos propios son trayectorias JSON grabadas con la extensión del proyecto, que contienen acciones del usuario y observaciones del DOM. El preparador training/prepare_dataset.py convierte los pasos en ejemplos conversacionales y separa sesiones completas en train, validation y test para evitar fuga entre conjuntos. El script de entrenamiento train_timestamped.py carga train.jsonl y validation.jsonl desde training/data/processed/. El repositorio también contiene training/dataset/{train,validation,test}.jsonl; antes de entrenar, debe verificarse que los archivos procesados usados por el script correspondan al dataset preparado y tengan el tamaño esperado.
+125 [Normal] Configuración del adaptador y régimen. Según training/config.yaml: rank r=16, alpha=32 y dropout=0.05; la configuración no especifica target_modules, por lo que PEFT selecciona sus módulos predeterminados. Se usa cuantización NF4 de 4 bits con doble cuantización, precisión FP16, gradient checkpointing y dos épocas. El batch por dispositivo es 1, con acumulación de gradientes de 16 pasos, longitud máxima de secuencia de 2048 y learning rate de 1×10⁻⁴. La configuración declara paged_adamw_8bit, aunque train_timestamped.py no pasa explícitamente ese optimizador a SFTConfig; se debe confirmar el optimizador efectivo en la ejecución. El adaptador final se guarda en outputs/<marca_de_tiempo>/final_adapter.
+126 [Normal] Hardware y evaluación. El código usa device_map="auto" y está preparado para aprovechar una GPU compatible con cuantización de 4 bits, pero no registra por sí mismo el hardware efectivamente usado. El entrenamiento evalúa sobre validation; el conjunto test no se carga en train_timestamped.py. En la sustentación se reportarán GPU/VRAM, pérdida de entrenamiento y validación, una métrica de éxito de tareas calculada sobre test y una comparación bajo el mismo protocolo entre Qwen2.5-7B-Instruct base y el modelo con adaptador. Esos resultados deben completarse después de ejecutar la evaluación; no están incluidos como resultados medidos en el código disponible.
+127 [Normal] Alcance y viabilidad. Este nivel es viable como prototipo de especialización con QLoRA y dataset propio de demostraciones web. El número de sesiones o ejemplos debe calcularse sobre los archivos efectivamente usados para entrenar antes de afirmar que el conjunto alcanza el rango recomendado de 500 a 10 000 ejemplos; el código configura el método, pero no demuestra por sí solo suficiencia de datos ni convergencia.
+129 [Heading 2] 5. Entregables y Sustentación
+131 [Normal] La evaluación se compone de cinco elementos. Todos son obligatorios.
+132 [Heading 3] 5.1 Demostración en vivo
+133 [Normal] El modelo debe ejecutarse en vivo ante el panel, mostrando su funcionamiento real con datos o entradas representativas del caso empresarial.
+134 [Normal] Se recomienda preparar un escenario de demostración guionizado, con entradas preparadas y, además, capacidad de responder a una entrada propuesta por el panel.
+135 [Normal] Prevea un plan de contingencia (video de respaldo o ejecución local) ante fallos de conectividad. La contingencia no reemplaza la demo en vivo, pero evita que un imprevisto técnico arruine la sustentación.
+136 [Heading 3] 5.2 Presentación con diapositivas (15 minutos por equipo)
+137 [Normal] La presentación (demo + diapositivas) tiene una duración estricta de 15 minutos. Se sugiere la siguiente distribución:
+138 [Normal] El panel puede interrumpir cuando se exceda el tiempo. La gestión del tiempo es parte de la evaluación.
+139 [Heading 3] 5.3 Evaluación de Impacto y Cumplimiento de Estándares Éticos en IA
+140 [Normal] Componente obligatorio y evaluado. El equipo debe abordar de manera explícita y argumentada al menos los siguientes ejes:
+141 [Normal] Impacto: efectos previsibles del despliegue sobre usuarios, trabajadores, clientes y terceros.
+142 [Normal] Limitaciones: sesgos en los datos, alucinaciones o errores del modelo, casos en que la solución no debe usarse.
+143 [Normal] Responsabilidad: privacidad y protección de datos, propiedad intelectual del contenido generado, supervisión humana, transparencia frente al usuario y rendición de cuentas ante fallos.
+144 [Normal] Se valora una reflexión honesta y específica al caso, por encima de un listado genérico de principios.
+145 [Normal] La evaluación se articula sobre cuatro dimensiones obligatorias:
+146 [Normal] D1. Mitigación de sesgos: identificación de sesgos en datos, modelo y resultados, con al menos una métrica de equidad medida sobre el conjunto de prueba (p. ej., paridad demográfica, igualdad de oportunidades) y evidencia del resultado antes y después de la mitigación.
+147 [Normal] D2. Privacidad de datos: cumplimiento de la Ley N.° 29733 — Ley de Protección de Datos Personales del Perú y su reglamento. Inventario de datos personales tratados, base de legitimación del tratamiento y técnicas de protección aplicadas (anonimización, cifrado, control de acceso).
+148 [Normal] D3. Transparencia y explicabilidad: aviso visible al usuario de que interactúa con una IA; al menos una técnica de explicabilidad aplicada al caso (SHAP, LIME, atención, citación de fuentes en RAG, u otra pertinente).
+149 [Normal] D4. Cumplimiento de marcos éticos: correspondencia explícita de las decisiones de diseño con la Recomendación de la UNESCO sobre la Ética de la IA (2021) y los principios del IEEE Ethically Aligned Design; definición del punto de supervisión humana (human-inthe-loop o human-on-the-loop).
+150 [Normal] El equipo entrega una Matriz EICE (Evaluación de Impacto y Cumplimiento Ético) con mínimo tres riesgos por dimensión, indicando en cada caso el marco de referencia (UNESCO, IEEE o Ley N.° 29733), la probabilidad e impacto, la medida de mitigación aplicada y la evidencia verificable. La matriz se adjunta al informe IEEE y se sintetiza en su Sección V.
+151 [Heading 3] 5.4 Ronda de preguntas del panel
+152 [Normal] Tras la presentación, el panel formulará preguntas a cualquier integrante del equipo.
+153 [Normal] Las preguntas pueden abordar fundamentos teóricos del modelo, decisiones de diseño, resultados, limitaciones o aspectos éticos.
+154 [Normal] Todos los integrantes deben dominar el proyecto en su conjunto; no se admite que un solo miembro responda por todos.
+155 [Heading 3] 5.5 Informe técnico final (formato IEEE)
+156 [Normal] Documento escrito que respalda el proyecto, redactado siguiendo la plantilla IEEE (dos columnas, formato de conferencia). Su estructura se detalla en la sección 6.
+158 [Heading 2] 6. Estructura del Informe Técnico (IEEE)
+160 [Normal] El informe debe seguir la plantilla IEEE Conference (disponible en el sitio oficial de IEEE, en versiones Word y LaTeX). Extensión sugerida: de 6 a 10 páginas en formato de dos columnas. La estructura mínima es la siguiente:
+161 [Normal] Repositorio: el informe debe incluir el enlace a un repositorio en GitHub con el código fuente, instrucciones de ejecución (README) y, cuando aplique, el dataset o su procedencia.
+163 [Heading 2] 7. Rúbrica de Evaluación (instrumento oficial)
+165 [Normal] La sustentación se califica con la rúbrica institucional de medición de competencias del perfil de egreso. La evidencia evaluada es la presentación, sustentación y defensa del informe técnico en formato IEEE. El marco de competencia es el siguiente:
+166 [Heading 3] 7.1 Criterio y niveles de desempeño
+167 [Normal] Se evalúa un criterio integrador: la aplicación de modelos generativos de IA para desarrollar y complementar sistemas, con consideraciones éticas. Este criterio abarca de forma conjunta la implementación funcional, la justificación técnica de la arquitectura, la evaluación del desempeño con métricas y la identificación de implicancias éticas. La calificación se asigna según el nivel alcanzado:
+168 [Normal] Instrumento de evaluación individual. El puntaje total en el nivel Excelente equivale a 20 puntos. La rúbrica se aplica a cada estudiante.
+169 [Heading 3] 7.2 Cómo se relaciona con los entregables
+170 [Normal] El descriptor del nivel Excelente exige, de forma conjunta, los cuatro componentes que el proyecto desarrolla:
+171 [Normal] Implementación funcional → demostración en vivo del modelo (sección 5.1).
+172 [Normal] Justificación técnica de la arquitectura → selección de familia y diseño (secciones 3.2, 3.3 y 5.2).
+173 [Normal] Evaluación con métricas → resultados del informe IEEE (sección 6, apartado IV).
+174 [Normal] Impacto ético y cumplimiento normativo → Matriz EICE y Sección V del informe IEEE (secciones 5.3 y 6, apartado V).
+175 [Normal] Alcanzar el nivel Excelente requiere cubrir los cuatro de manera sólida; la ausencia o debilidad de cualquiera reduce el nivel de logro.
+176 [Heading 2] 8. Recomendaciones y Herramientas
+178 [Heading 3] 8.1 Herramientas sugeridas
+179 [Normal] Entorno de cómputo: Google Colab (GPU T4 gratuita), Kaggle Notebooks o GPU local/onpremise si está disponible.
+180 [Normal] Hugging Face Hub: descarga de modelos alineados base, datasets públicos (datasets library) y publicación del modelo especializado del equipo.
+181 [Normal] Frameworks base: PyTorch; transformers y diffusers de Hugging Face.
+182 [Normal] Fine-tuning eficiente (PEFT): librería peft de Hugging Face (LoRA, QLoRA), bitsandbytes (cuantización 4-bit), trl (SFT/DPO).
+183 [Normal] RAG y orquestación: LangChain o LlamaIndex; bases vectoriales (ChromaDB, FAISS, Qdrant); embeddings (sentence-transformers o APIs de OpenAI/Cohere).
+184 [Normal] APIs de LLM comerciales (opcional, según caso): OpenAI, Anthropic, Google, Hugging Face Inference API.
+185 [Normal] Evaluación: lm-evaluation-harness, Ragas (para RAG), métricas propias con evaluate de Hugging Face.
+186 [Normal] Seguimiento de experimentos: Weights & Biases o MLflow (opcional pero recomendado).
+187 [Normal] Despliegue: FastAPI + Uvicorn (API), Docker (empaquetado), vLLM u Ollama (serving del modelo), Gradio o Streamlit (UI de demo).
+188 [Normal] Guardrails y seguridad: NeMo Guardrails o Guardrails AI (opcional, recomendado para casos con usuario final).
+189 [Normal] Control de versiones: GitHub (código + README reproducible); Hugging Face Hub (adapter LoRA y modelo especializado).
+190 [Normal] Nota: no todas las herramientas son obligatorias — el equipo elige según el nivel de implementación (sección 4) y las necesidades del caso. Las marcadas como opcional son recomendadas si se busca el nivel Excelente de la rúbrica.
+191 [Heading 3] 8.2 Recomendaciones para destacar
+192 [Normal] Vuelvan al problema de negocio en cada decisión técnica — cada elección (dataset, modelo, arquitectura, métrica) debe trazarse a una necesidad del caso, no a una preferencia del equipo.
+193 [Normal] Preparen la demo con anticipación y prueben el plan de contingencia.
+194 [Normal] Midan: una afirmación de desempeño sin métrica es una opinión, no un resultado.
+195 [Normal] Sean honestos con las limitaciones. Reconocer dónde falla el modelo demuestra madurez técnica y es valorado por el panel.
+196 [Normal] Distribuyan el dominio del proyecto entre todo el equipo de cara a la ronda de preguntas.
+197 [Normal] Calidad del dataset antes que complejidad del modelo. Un dataset limpio, representativo y bien etiquetado produce mejores resultados que un modelo más grande entrenado sobre datos ruidosos. Inviertan tiempo en validar y depurar el dataset antes de entrenar.
+198 [Normal] Comparen siempre contra una línea base. Reporten el desempeño del modelo alineado base sin especializar frente al modelo ya especializado por el equipo. Sin esa comparación no se puede sustentar que la especialización aportó valor.
+199 [Normal] Documenten la reproducibilidad desde el inicio. Registren en el repositorio: modelo base y su revision/commit exacto, versión del dataset, hiperparámetros del entrenamiento (rank/alpha de LoRA, learning rate, épocas), semilla aleatoria y versiones de las librerías (requirements.txt). El panel puede pedir reproducir un resultado.
+200 [Normal] Integren la ética desde el diseño, no al final. La Matriz EICE y las dimensiones de sesgo, privacidad, transparencia y cumplimiento (sección 5.3) no son un anexo final — deben influir en la elección del modelo, el tratamiento del dataset y el diseño del prompt o la arquitectura RAG. Un proyecto que añade la ética al cierre pierde puntos en la rúbrica.
+202 [Normal] Cualquier duda sobre el alcance debe consultarse con el docente con anticipación a la fecha de sustentación.
+TABLES 10
+TABLE 0: 5x2
+RA  | Descripción 
+RA1.1  | Analiza los modelos generativos para seleccionar el pertinente a una organización empresarial. 
+RA1.2  | Formula un plan de implementación de un modelo generativo en una organización empresarial. 
+RA2.1  | Aplica técnicas avanzadas para generar datos en la implementación de un modelo generativo en una organización empresarial. 
+RA2.2  | Sustenta el modelo generativo implementado en una organización empresarial. 
+TABLE 1: 10x2
+Equipo  | Integrantes 
+GRUPO 1  | Cardenas Iglesias, Hugo   / Mauricci Becerra, Leandro   / Meza Cordova, Aryel  / Velasquez Miranda, Michael 
+GRUPO 2  | Chavez Canaquiri, Jhon Xavier   / Diaz Calderon, Silvana Paola  / Espejo Loyaga, Tatiana  / Valeriano Benitez, Juan 
+GRUPO 3  | Ahumada Soles, Carlos Jorge  / Hilario Zavaleta, Benson Jose Daniel  / Rodriguez Ruiz, Rider Pier  / Paredes Cabrera, Brayan Enrique 
+GRUPO 4  | Alonso Vidal, John  / Chafloque Reyes, Anabel  / Rivas Machuca, Marlon  / Saldaña Zumarán, José 
+GRUPO 5  | Alcántara Lopez, Alain  / Cisneros Bartra, Adrián  / Oncoy Patricio, Angel  / Ulco Lazo, Fabricio 
+GRUPO 6  | Silva Vega, Héctor Fabrizzio  / Valverde Sihuenza, Wilmer Diego  / Oliden Ágreda, Alejandro del Piero  / Llaure Calipuy, Oscar Segundo 
+GRUPO 7  | Alfaro Honores, Ramino Alfonso  / Gutiérrez Rubio, James Bryam  / Rodriguez Acevedo, Emerson Ronaldo  / Salvatierra Quesada, Bryan Steven 
+GRUPO 8  | Fernandez Muguerza Andy Lee  / Ibañez Herrera Luis Anthony  / Quispe Cesias Andro  / Flores Alvarez Rodrigo 
+GRUPO 9  | De Lama Cespedes Sergio Felix  / Anton Jacinto, Giancarlos Jefferson  / Toledo Chiclayo, Diego Alonso  / Muga Ponce, Franco 
+TABLE 2: 5x2
+Eficiencia operativa | Reducción del tiempo empleado en actividades repetitivas realizadas mediante interfaces web
+Reducción de errores | Disminución de equivocaciones durante la selección de elementos y el ingreso de información
+Flexibilidad | Posibilidad de interactuar con diferentes sistemas web mediante instrucciones en lenguaje natural, sin depender exclusivamente de automatizaciones rígidas
+Accesibilidad | Simplificación de la interacción con aplicaciones empresariales para usuarios que no poseen conocimientos técnicos de automatización.
+Escalabilidad | Posibilidad de ampliar las capacidades del agente incorporando nuevos tipos de acciones y trayectorias de interacción
+TABLE 3: 4x2
+Identificación y selección de elementos interactivos | Llenado y envío de formularios
+Selección de opciones en menús desplegables | Navegación entre páginas y secciones
+Consulta y manipulación de registros en tablas | Interacción con contenido dinámico
+Recuperación ante errores o cambios en la interfaz | Ejecución de tareas de múltiples pasos
+TABLE 4: 7x3
+Criterio | Candidato 1 | Candidato 2
+Modelo | Qwen2.5-Coder-7B-Instruct | BrowserAgent-SFT
+Repositorio | Hugging Face | Hugging Face
+Familia | Autorregresivo (LLM) | Autorregresivo (LLM)
+Especialidad | Generación y comprensión de código | Comprensión y seguimiento de instrucciones generales
+Tamaño | 7B | 7B
+Licencia | Apache 2.0 | Apache 2.0
+TABLE 5: 6x3
+Dimensión  | Criterios a sustentar  | Tipo 
+A. Operacionales  | Licencia, procedencia y publicador, términos de uso aceptable, cumplimiento regulatorio (EU AI Act, Ley N.º 29733).  | Licencia y cumplimiento:  / ELIMINATORIOS 
+B. Técnicas y arquitectura  /  | Familia y mecanismo, tamaño de parámetros, arquitectura detallada, ventana de contexto, tokenizer e idiomas (especialmente español), knowledge cutoff.  | Ponderado 
+C. Alineación desempeño  | Pipeline de alineación aplicado por el publicador (SFT + RLHF/DPO), benchmarks reportados (MMLU, IFEval, HumanEval, GSM8K), soporte de function/tool calling, modos de razonamiento.  | Ponderado 
+D. Operacionales  | Fit en el hardware objetivo (Colab T4 con  / QLoRA 	4-bit), 	compatibilidad 	con  / PEFT/transformers/bitsandbytes, framework de despliegue (vLLM, Ollama, llama.cpp), latencia y throughput esperados.  | Ponderado 
+E. Ética y riesgo  | Sesgos conocidos y reportes del publicador, red-teaming y safety cards, reproducibilidad (repo oficial + commit/revision), riesgos de datos sensibles bajo Ley N.º 29733, impacto ambiental declarado.  | Ponderado 
+TABLE 6: 6x3
+Tiempo  | Contenido  | Foco 
+2 min  | Contexto empresarial y problema a resolver  | ¿Qué necesidad de negocio se atiende? 
+3 min  | Solución: familia elegida, arquitectura y justificación  | ¿Por qué este modelo y no otro? 
+5 min  | Demostración en vivo del modelo  | ¿Funciona? Evidencia directa 
+3 min  | Resultados, 	métricas 	de 	evaluación 	y limitaciones  | ¿Qué tan bien funciona y dónde falla? 
+2 min  | Reflexión ética y conclusiones  | Impacto, 	responsabilidad, cierre 
+TABLE 7: 9x2
+Sección  | Contenido esperado 
+Título, autores y resumen (Abstract)  | Resumen de 150–250 palabras: problema, enfoque, resultado principal. Incluir palabras clave (Index Terms). 
+I. Introducción  | Contexto empresarial, problema, objetivo y aporte del trabajo. 
+II. 	Marco 	teórico 	y  / trabajos relacionados  | Fundamento de la familia de modelo elegida y referencias a soluciones existentes. 
+III. 	Metodología 	/  / Implementación  | Datos, arquitectura, configuración de entrenamiento o integración, herramientas y diagrama de la solución. 
+IV. 	Resultados 	y  / evaluación  | Métricas, tablas, figuras y análisis del desempeño. Comparación con una línea base si aplica. 
+V. 	Impacto 	Ético 	y  / Cumplimiento Normativo  | Síntesis de la Matriz EICE: sesgos medidos y mitigados, cumplimiento de la Ley N.° 29733, mecanismo de transparencia y explicabilidad aplicado, y correspondencia con principios UNESCO e IEEE EAD; limitaciones residuales y supervisión humana. 
+VI. 	Conclusiones 	y  / trabajo futuro  | Logros, hallazgos y líneas de mejora. 
+Referencias  | Citas en formato IEEE numerado [1], [2]… Priorizar fuentes primarias (papers, documentación oficial). 
+TABLE 8: 4x2
+Competencia (CE3)  | Despliega soluciones de inteligencia artificial con estándares éticos. 
+Criterio 	de  / desempeño (CE3_CD1)  | Aplica técnicas de inteligencia artificial para desarrollar y complementar sistemas. 
+Nivel de logro  | Avanzado: aplica soluciones disruptivas basadas en IA para automatizar procesos complejos de toma de decisiones. 
+Datos  | Asignatura: Modelos Generativos de IA · Ciclo IX · Semana 15 · Periodo académico 2026-20 
+TABLE 9: 5x4
+Nivel  | Rango  | Descriptor  | Puntaje 
+Excelente  | 20 – 18  | Implementa un modelo generativo funcional, justifica técnicamente su arquitectura, evalúa su desempeño con métricas apropiadas e identifica, documenta y mitiga implicancias éticas en las cuatro dimensiones (sesgos, privacidad, transparencia y cumplimiento normativo), con evidencia verificable en la Matriz EICE.  | 20 
+Bueno  | 17 – 15  | Implementa un modelo generativo funcional con justificación técnica básica y menciona consideraciones éticas, aunque sin análisis profundo.  | 14 
+Requiere mejora  | 14 – 11  | Presenta un modelo generativo con implementación incompleta o errores conceptuales; las consideraciones éticas están ausentes o son superficiales.  | 7 
+No aceptable  | ≤ 10  | No demuestra comprensión del modelo generativo ni del problema abordado; omite completamente el componente ético.  | 0 

@@ -1,0 +1,24 @@
+model_name: TIGER-Lab/BrowserAgent-SFT
+model_parameters_billions: 7.61
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+training:
+  epochs: 5
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 0.0001
+  max_seq_length: 1024
+  minimum_free_gpu_gib: 4.0
+  fp16: true
+  bf16: false
+  quantization: nf4
+  double_quant: true
+  bits: 4
+  gradient_checkpointing: true
+  optimizer: paged_adamw_8bit
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 200
+  output_dir: /content/LLM_training
